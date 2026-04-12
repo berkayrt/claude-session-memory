@@ -1,0 +1,36 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "ls -1t .claude/logs/*.md 2>/dev/null | head -2 | while read f; do echo \"### $(basename $f .md)\" && tail -30 \"$f\"; done"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cp \"$CLAUDE_TRANSCRIPT_PATH\" .claude/logs/last-transcript.jsonl 2>/dev/null || true"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "ANTHROPIC_API_KEY=sk-ant-XXXXXXXX node ~/.claude/hooks/session-end.mjs",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
