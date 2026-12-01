@@ -1,3 +1,5 @@
+Bu proje, Claude Code oturumları sona erdiğinde yapılan işleri, alınan kararları ve bekleyen işleri otomatik olarak özetleyip günlük dosyalarına kaydeder. Yeni bir oturum açıldığında yakın geçmişteki kayıtları Claude Code'a aktararak önceki çalışmaya kaldığınız yerden devam etmenizi sağlar.
+
 # Claude Code Session Memory
 
 Claude Code için plugin gerektirmeyen, hook tabanlı otomatik session hafıza sistemi.
